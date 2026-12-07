@@ -59,13 +59,15 @@ img { display: block; width: 100%; height: auto; }
 }
 
 .nav-mark {
-  font-family: var(--font-title);
+  /* Name in the top bar: Montserrat bold, small capitals, like "Junior architect, Oslo" */
+  font-family: var(--font-body);
   font-style: normal;
-  font-size: 1.2rem;
-  font-weight: 300;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--ink);
   transition: color 0.2s ease;
-  letter-spacing: 0.04em;
 }
 .nav-mark:hover { color: var(--accent); }
 
