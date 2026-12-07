@@ -38,6 +38,41 @@
       padding: clamp(3rem, 16vh, 11rem) var(--gutter) 2rem;
     }
 
+    /* Link styled as a floor-level marker (like FFL on a section drawing) */
+    .landing-cta {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.15rem;
+      margin-top: 2.25rem;
+      color: var(--accent-pop);
+      text-decoration: none;
+    }
+    .level-mark {
+      position: relative;
+      width: 15px;
+      height: 15px;
+      margin-top: 0.55rem;
+      flex: none;
+      transition: transform 0.35s ease;
+    }
+    .level-mark::before,
+    .level-mark::after {
+      content: '';
+      position: absolute;
+      background: currentColor;
+    }
+    .level-mark::before { left: 0; right: 0; top: 50%; height: 1px; }
+    .level-mark::after  { top: 0; bottom: 0; left: 50%; width: 1px; }
+    .level-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transform: translateY(-0.15rem);
+      transition: color 0.2s ease;
+    }
+    .landing-cta:hover .level-mark { transform: rotate(90deg) scale(1.25); }
+    .landing-cta:hover .level-label { color: var(--ink); }
+
     .landing-eyebrow {
       font-size: 0.62rem;
       letter-spacing: 0.14em;
@@ -96,6 +131,31 @@
         height: auto;
       }
     }
+  
+    /* Name in Roboto Light like the portfolio cover; link label in Lora italic */
+    .landing-name h1 {
+      font-family: var(--font-title);
+      font-style: normal;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      font-size: clamp(2rem, 4.6vw, 4.25rem);
+      line-height: 1.1;
+    }
+    .landing-eyebrow {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .level-label {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      letter-spacing: 0;
+      text-transform: none;
+      transform: translateY(-0.45rem);
+    }
+    .level-mark { margin-top: 0.6rem; }
+      .br-mobile { display: none; }
+    @media (max-width: 640px) { .br-mobile { display: inline; } }
   </style>
 </head>
 <body>
@@ -116,7 +176,8 @@
   <div class="landing-content">
     <div class="landing-name">
       <p class="landing-eyebrow">Junior architect, Oslo</p>
-      <h1>Jenny<br />Halvorsen Eide</h1>
+      <h1>Jenny <br class="br-mobile" />Halvorsen Eide</h1>
+      <a href="work.html" class="landing-cta"><span class="level-mark" aria-hidden="true"></span><span class="level-label">Explore Selected Works</span></a>
     </div>
   </div>
 
@@ -207,5 +268,18 @@
   })();
 </script>
 
+<script>
+  /* The crosshair's centre fills pink over anything clickable */
+  (function () {
+    var dot = _dot;
+    dot.style.transition = 'opacity 0.1s ease, width 0.15s ease, height 0.15s ease, background 0.15s ease';
+    document.addEventListener('mouseover', function (e) {
+      var link = e.target.closest('a, button');
+      dot.style.width = link ? '9px' : '4px';
+      dot.style.height = link ? '9px' : '4px';
+      dot.style.background = link ? '#D4607A' : 'transparent';
+    });
+  })();
+</script>
 </body>
 </html>

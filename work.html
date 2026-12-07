@@ -33,7 +33,7 @@
           </div>
         </a>
         <div class="project-meta">
-          <span class="project-year">2026, competition entry</span>
+          <span class="project-year">2026, competition finalist</span>
           <h2 class="project-title"><a href="projects/villa-gioia.html">Villa Gioia</a></h2>
           <p class="project-description">
             Grounds for Care. A historic Italian villa reimagined as a place of care, through
@@ -154,5 +154,18 @@
   })();
 </script>
 
+<script>
+  /* The crosshair's centre fills pink over anything clickable */
+  (function () {
+    var dot = _dot;
+    dot.style.transition = 'opacity 0.1s ease, width 0.15s ease, height 0.15s ease, background 0.15s ease';
+    document.addEventListener('mouseover', function (e) {
+      var link = e.target.closest('a, button');
+      dot.style.width = link ? '9px' : '4px';
+      dot.style.height = link ? '9px' : '4px';
+      dot.style.background = link ? '#D4607A' : 'transparent';
+    });
+  })();
+</script>
 </body>
 </html>

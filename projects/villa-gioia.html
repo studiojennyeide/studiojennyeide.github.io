@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Villa Gioia | Jenny Halvorsen Eide</title>
-  <meta name="description" content="Grounds for Care: Thresholds between Villa and Garden. Competition entry for Villa Gioia by TerraViva Competitions, Bedizzole, Italy." />
+  <meta name="description" content="Grounds for Care: Thresholds between Villa and Garden. Finalist entry for the Villa Gioia competition by TerraViva Competitions, Bedizzole, Italy." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -50,7 +50,7 @@
             </div>
             <div class="project-meta-row">
               <dt>Type</dt>
-              <dd>Competition entry, Villa Gioia by TerraViva Competitions</dd>
+              <dd>Competition finalist, Villa Gioia by TerraViva Competitions</dd>
             </div>
             <div class="project-meta-row">
               <dt>Location</dt>
@@ -234,5 +234,18 @@
   })();
 </script>
 
+<script>
+  /* The crosshair's centre fills pink over anything clickable */
+  (function () {
+    var dot = _dot;
+    dot.style.transition = 'opacity 0.1s ease, width 0.15s ease, height 0.15s ease, background 0.15s ease';
+    document.addEventListener('mouseover', function (e) {
+      var link = e.target.closest('a, button');
+      dot.style.width = link ? '9px' : '4px';
+      dot.style.height = link ? '9px' : '4px';
+      dot.style.background = link ? '#D4607A' : 'transparent';
+    });
+  })();
+</script>
 </body>
 </html>

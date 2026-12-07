@@ -101,5 +101,18 @@
   })();
 </script>
 
+<script>
+  /* The crosshair's centre fills pink over anything clickable */
+  (function () {
+    var dot = _dot;
+    dot.style.transition = 'opacity 0.1s ease, width 0.15s ease, height 0.15s ease, background 0.15s ease';
+    document.addEventListener('mouseover', function (e) {
+      var link = e.target.closest('a, button');
+      dot.style.width = link ? '9px' : '4px';
+      dot.style.height = link ? '9px' : '4px';
+      dot.style.background = link ? '#D4607A' : 'transparent';
+    });
+  })();
+</script>
 </body>
 </html>
